@@ -5,3 +5,12 @@ allowBuilds:
   unrs-resolver: true
   msw: false
   esbuild: true
+
+# Overrides para satisfacer trustPolicy: no-downgrade de pnpm 12 (no son
+# bypasses): cada uno sube a una versión de la misma línea mayor que SÍ tiene
+# provenance attestation, con más de 3 días de publicada.
+#   - semver 6.3.1 (dep transitiva) no tiene attestation; 6.3.2 sí.
+#   - undici-types 6.21.0 (dep de @types/node 22) no tiene attestation; 6.29.1 sí.
+overrides:
+  "semver@6.3.1": 6.3.2
+  "undici-types@6.21.0": 6.29.1
